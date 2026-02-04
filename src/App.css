@@ -1,0 +1,204 @@
+/* Global Resets */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #0f0f12; /* Deep dark background */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #18181b; 
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #3f3f46; 
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #52525b; 
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: 60px 1fr;
+  width: 100%;
+  height: 100%;
+}
+
+.dashboard-header {
+  grid-column: 1 / -1;
+  background-color: #0f0f12;
+  border-bottom: 1px solid #27272a;
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  z-index: 20;
+}
+
+.dashboard-sidebar {
+  background-color: #0f0f12;
+  border-right: 1px solid #27272a;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+.dashboard-main {
+  background-color: #0d0d0f;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Component: Card */
+.panel-card {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.panel-card-header {
+  background-color: #27272a;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a1a1aa;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.panel-card-body {
+  padding: 1rem;
+}
+
+/* Input Styles */
+.input-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #71717a;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.custom-input {
+  width: 100%;
+  background-color: #09090b;
+  border: 1px solid #27272a;
+  color: #e4e4e7;
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.custom-input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  ring: 1px solid #4f46e5;
+}
+.custom-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Log Entry Styles */
+.log-entry {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  border-bottom: 1px solid #1f1f22;
+  transition: background 0.1s;
+}
+
+.log-entry:hover {
+  background-color: #1f1f22;
+}
+
+.log-meta {
+  padding: 0.5rem 1rem;
+  border-right: 1px solid #1f1f22;
+  color: #52525b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.log-time {
+  font-size: 0.7rem;
+}
+
+.log-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.tag-in { background: #064e3b; color: #34d399; }
+.tag-sys { background: #1e1b4b; color: #818cf8; }
+.tag-err { background: #450a0a; color: #f87171; }
+
+.log-content {
+  padding: 0.5rem 1rem;
+  color: #d4d4d8;
+  word-break: break-all;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* Status Dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.status-online {
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+.status-offline {
+  background-color: #ef4444;
+}
+
+/* JSON Viewer Overrides */
+.json-wrapper {
+  background: transparent !important;
+}
+.rjv-container {
+    background: transparent !important;
+}
